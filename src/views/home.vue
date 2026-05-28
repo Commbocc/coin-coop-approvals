@@ -3,13 +3,13 @@ import {
   departments,
   selectedDepartment,
   selectedDepartmentModel,
-} from '../lib/departments'
+} from "../lib/departments";
 
-import PrintSheet from '../components/PrintSheet.vue'
+import PrintSheet from "../components/PrintSheet.vue";
 
 const contatinerClass = import.meta.env.DEV
-  ? 'py-5 container'
-  : 'container-fluid'
+  ? "py-5 container"
+  : "container-fluid";
 </script>
 
 <template>
@@ -22,16 +22,16 @@ const contatinerClass = import.meta.env.DEV
       >
         <option :value="null">Select a department...</option>
         <option
-          v-for="{ fields, id } in departments.data"
-          :key="id"
-          :value="id"
+          v-for="(department, i) in departments.data"
+          :key="department.uid"
+          :value="department.uid"
         >
-          {{ fields.Name }}
+          {{ department.title }}
         </option>
       </select>
 
       <router-link
-        :to="`/${selectedDepartment?.id}`"
+        :to="`/${selectedDepartment?.uid}`"
         target="_blank"
         class="btn btn-dark"
         :class="{ disabled: !selectedDepartment }"
@@ -50,7 +50,7 @@ const contatinerClass = import.meta.env.DEV
     <div class="d-grid gap-2 col-6 mx-auto">
       <router-link
         v-if="selectedDepartment"
-        :to="`/${selectedDepartment?.id}`"
+        :to="`/${selectedDepartment?.uid}`"
         target="_blank"
         class="btn btn-dark"
       >

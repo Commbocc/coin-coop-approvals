@@ -6,9 +6,9 @@ const tables = computed(() =>
   [
     "Department Liaison",
     "COOP Committee Member",
-    selectedDepartment.value?.fields.HipaaCompliance,
-    selectedDepartment.value?.fields.DirectorApproval,
-    selectedDepartment.value?.fields.AdminApproval,
+    selectedDepartment.value?.hipaa_compliance && "HIPAA Compliance",
+    selectedDepartment.value?.director_approval,
+    selectedDepartment.value?.admin_approval,
     "Chair, COOP Committee",
   ].filter(Boolean),
 );
@@ -21,19 +21,19 @@ const tables = computed(() =>
 
       <p>
         This Continuity of Operations Plan (Plan) was prepared by
-        <strong>{{ selectedDepartment?.fields.Name }}</strong> to develop,
-        implement and maintain a viable continuity capability. This Plan
-        complies with applicable internal department policy, County policy,
-        local and state regulations, and supports recommendations provided in
-        the Federal Continuity Guidance Circular 1 (CGC1), National Fire
-        Protection Association Standard on Disaster/Emergency Management and
-        Business Continuity Programs (NFPA 1600), Emergency Management
-        Accreditation Program (EMAP), and industry accepted "best practices".
+        <strong>{{ selectedDepartment?.title }}</strong> to develop, implement
+        and maintain a viable continuity capability. This Plan complies with
+        applicable internal department policy, County policy, local and state
+        regulations, and supports recommendations provided in the Federal
+        Continuity Guidance Circular 1 (CGC1), National Fire Protection
+        Association Standard on Disaster/Emergency Management and Business
+        Continuity Programs (NFPA 1600), Emergency Management Accreditation
+        Program (EMAP), and industry accepted "best practices".
       </p>
 
       <p>
         This Plan has been distributed internally within
-        <strong>{{ selectedDepartment?.fields.Name }}</strong> and to other
+        <strong>{{ selectedDepartment?.title }}</strong> and to other
         departments and agencies that might be affected by its implementation.
       </p>
 

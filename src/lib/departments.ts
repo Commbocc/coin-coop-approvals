@@ -1,18 +1,9 @@
 import { computed, reactive, ref } from "vue";
-import airtable from "./airtable";
+import api from "./api";
 
 export const departments = reactive<{
   loading: boolean;
-  data: {
-    id: string;
-    createdTime: string;
-    fields: {
-      Name: string;
-      DirectorApproval?: string;
-      AdminApproval?: string;
-      HipaaCompliance?: string;
-    };
-  }[];
+  data: Department[];
 }>({
   loading: true,
   data: [],
@@ -21,13 +12,9 @@ export const departments = reactive<{
 export async function fetchDepartments() {
   departments.loading = true;
   try {
-    const { data } = await airtable.get("/tblMxqAVjhbU8Ck4q", {
-      params: {
-        view: "AppView",
-      },
-    });
+    const data = await api.get<{ entries: Department[] }>();
 
-    departments.data = data.records;
+    departments.data = data.entries;
   } catch (error) {
     console.error(error);
   } finally {
@@ -38,5 +25,5 @@ export async function fetchDepartments() {
 export const selectedDepartmentModel = ref<string | null>(null);
 
 export const selectedDepartment = computed(() =>
-  departments.data.find((x) => x.id === selectedDepartmentModel.value),
+  departments.data.find((x) => x.uid === selectedDepartmentModel.value),
 );

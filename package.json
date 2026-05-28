@@ -1,6 +1,6 @@
 {
   "name": "coin-coop-approvals",
-  "private": false,
+  "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -9,16 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "axios": "^1.6.7",
-    "bootstrap": "^5.3.2",
-    "iframe-resizer": "^4.3.9",
-    "vue": "^3.4.15",
-    "vue-router": "4.2.5"
+    "bootstrap": "^5.3.8",
+    "iframe-resizer": "^4.4.5",
+    "vue": "^3.5.35",
+    "vue-router": "5.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.3",
-    "typescript": "^5.3.3",
-    "vite": "^5.0.12",
-    "vue-tsc": "^1.8.27"
+    "@vitejs/plugin-vue": "^6.0.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.14",
+    "vue-tsc": "^3.3.2"
   }
 }
